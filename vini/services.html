@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serviços - Clínica Saúde</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Clínica Saúde</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">Sobre</a></li>
+                <li><a href="services.html">Serviços</a></li>
+                <li><a href="contact.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="intro">
+            <h2>Nossos Serviços</h2>
+            <p>Na Clínica Saúde, oferecemos uma ampla gama de serviços médicos para cuidar da sua saúde. Explore nossas especialidades abaixo.</p>
+        </section>
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'consultas')">Consultas</button>
+            <button class="tab-button" onclick="openTab(event, 'exames')">Exames</button>
+            <button class="tab-button" onclick="openTab(event, 'prevencao')">Prevenção</button>
+        </div>
+        <div id="consultas" class="tab-content active services-tab">
+            <div class="service-item">
+                <h3>Consultas Médicas</h3>
+                <p>Atendimento personalizado com especialistas em diversas áreas.</p>
+            </div>
+            <div class="service-item">
+                <h3>Atendimento de Emergência</h3>
+                <p>Pronto-socorro 24 horas.</p>
+            </div>
+            <div class="service-item">
+                <h3>Odontologia</h3>
+                <p>Cuidados dentários preventivos e corretivos.</p>
+            </div>
+        </div>
+        <div id="exames" class="tab-content services-tab">
+            <div class="service-item">
+                <h3>Exames Laboratoriais</h3>
+                <p>Análises clínicas rápidas e precisas.</p>
+            </div>
+            <div class="service-item">
+                <h3>Exames de Imagem</h3>
+                <p>Raio-X, ultrassonografia e ressonância magnética.</p>
+            </div>
+        </div>
+        <div id="prevencao" class="tab-content services-tab">
+            <div class="service-item">
+                <h3>Vacinação</h3>
+                <p>Programa completo de imunização para todas as idades.</p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2026 Clínica Saúde. Todos os direitos reservados.</p>
+    </footer>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].className = tabbuttons[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+</body>
+</html>
